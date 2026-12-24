@@ -14,11 +14,11 @@ npm ci --ignore-scripts --no-audit --no-fund
 npm run dev
 ```
 
-打开 Vite 输出的本地地址。依赖固定为 `marionette`、`@mnjs/utils`、`@mnjs/radio`、`@mnjs/adapters` 各 **5.0.0**，以及 `lit-html` **3.3.3**；锁文件也固定传递依赖。首次安装需要访问 npm registry 或已有缓存。对应版本的[英文快速入门](https://github.com/marionettejs/marionette/blob/0f2284ad4bbfe8c82ce82714471697a68c2acaeb/docs/quick-start.md)是权威安装说明。
+打开 Vite 输出的本地地址。依赖固定为 `marionette`、`@mnjs/utils`、`@mnjs/radio`、`@mnjs/adapters` 各 **5.2.1**，以及 `lit-html` **3.3.3**；锁文件也固定传递依赖。首次安装需要访问 npm registry 或已有缓存。对应版本的[英文快速入门](https://github.com/marionettejs/marionette/blob/5dfdf955d0a05d09dd70413bfed118bc08f9e15e/docs/quick-start.md)是权威安装说明。
 
 ## 复现检查
 
-记录的环境为 Node **24.19.0**、npm **11.9.0**、Linux x64、Vite **8.3.0**、Playwright **1.63.0** 和无头 Chromium **154.0.8037.57**。
+记录的环境为 Node **24.24.0**、npm **11.21.3**、Linux x64、Vite **8.3.0**、Playwright **1.63.0** 和无头 Chromium **153.0.8010.12**。
 
 ```sh
 npm run build
@@ -31,11 +31,13 @@ npm test
 CHROMIUM_PATH=/absolute/path/to/chromium npm test
 ```
 
-仓库不包含浏览器或构建产物。每次检查生成的结果保存在被 Git 忽略的 `evidence/`，不会覆盖[2026 年 10 月 24 日的原始结果](validation-2026-10-24.json)。
+本次环境中的 `/usr/bin/chromium` 启动脚本找不到浏览器程序，首次运行在启动阶段失败。改用 `CHROMIUM_PATH` 指向已安装的 Chrome Headless Shell 后通过。仓库不包含浏览器或构建产物。每次检查生成的结果保存在被 Git 忽略的 `evidence/`。
 
 ## 结果范围
 
-独立参考示例于 **2026 年 10 月 24 日**通过了 **12 项 Chromium 检查**。这不是对原始 Backstage 提示流程的独立重放，也不是独立模型基准。参见[验证说明](VALIDATION.md)，其中区分了已检查行为与未检查内容。
+**2026 年 12 月 24 日**，独立示例的生产构建通过了 [12 项 Chromium 检查](validation-2026-12-24.json)。可查看[检查脚本](checks.mjs)核对断言。比如，三项任务完成一项后，切换到“未完成”只显示两项，总数仍为三项，草稿输入框仍是原来的 DOM 节点，内容也保持不变。
+
+[旧版验证说明](VALIDATION.md)和[原始记录](validation-2026-10-24.json)仅对应 5.0.0。两次检查均未独立重放 Backstage 提示流程，也未评估模型或应用性能。
 
 合成 composition 事件仅检查代码的提交防护逻辑，**不证明真实中文输入法的候选词选择或回车时序正确**。真实中文输入法、中文母语审校及中国大陆可访问性均未验证。
 

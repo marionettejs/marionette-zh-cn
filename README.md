@@ -2,22 +2,19 @@
 
 这是 Marionette 的可选中文辅助说明，不是第二套实现或独立 API 标准。核心项目与权威文档保持英文；请优先核对安装版本对应的英文说明。
 
-版本范围：本仓库的独立参考示例固定为 **5.0.0**；截至 **2026 年 11 月 17 日**，官网 Backstage 使用 **5.1.1**。这两个环境的版本与验证范围不同。
+本仓库的[待办示例](examples/todo/README.md)固定使用 **Marionette 5.2.1** 和 Lit 适配器。2026 年 12 月 24 日，官网 [Backstage 工作坊](https://marionettejs.com/#playground)的说明列出 **Marionette 5.2.1** 和 **`@mnjs/html` 1.0.1**。两者的模板写法不同，工作坊版本以打开时的说明为准。
 
-本文由项目维护者 Paul Falgout 授权的 AI 助手 dot 整理。尚未经过中文母语开发者审校，也未验证中国大陆网络环境下的可访问性。原始 Backstage 提示流程尚未独立重放；另有一个独立参考示例于 2026 年 10 月 24 日通过 12 项 Chromium 检查，范围与限制见下文。这不代表助手成功率或性能承诺。
+本文由项目维护者 Paul Falgout 授权的 AI 助手 dot 整理。尚未经过中文母语开发者审校，也未验证中国大陆网络环境下的可访问性。
 
-- [当前 Backstage 对应的 5.1.1 发布记录](https://github.com/marionettejs/marionette/releases/tag/v5.1.1)
-- [5.1.1 英文快速入门](https://github.com/marionettejs/marionette/blob/8e4b36dbb9b926a733cd4f2aebd68ed19fb15288/docs/quick-start.md)
-- [5.1.1 英文 API 文档](https://github.com/marionettejs/marionette/blob/8e4b36dbb9b926a733cd4f2aebd68ed19fb15288/docs/api.md)
-- [参考示例对应的 5.0.0 发布记录](https://github.com/marionettejs/marionette/releases/tag/v5.0.0)
-- [5.0.0 英文快速入门](https://github.com/marionettejs/marionette/blob/0f2284ad4bbfe8c82ce82714471697a68c2acaeb/docs/quick-start.md)
-- [5.0.0 英文 API 文档](https://github.com/marionettejs/marionette/blob/0f2284ad4bbfe8c82ce82714471697a68c2acaeb/docs/api.md)
+- [5.2.1 发布记录](https://github.com/marionettejs/marionette/releases/tag/v5.2.1)
+- [5.2.1 英文快速入门](https://github.com/marionettejs/marionette/blob/5dfdf955d0a05d09dd70413bfed118bc08f9e15e/docs/quick-start.md)
+- [5.2.1 英文 API 文档](https://github.com/marionettejs/marionette/blob/5dfdf955d0a05d09dd70413bfed118bc08f9e15e/docs/api.md)
 
 ## 从一个小改动开始，而不是先迁移整个项目
 
 Marionette 是一个结构化 JavaScript UI 库，核心不再依赖 Backbone、jQuery 或 Underscore。View 负责内容，Region 管理当前 View 的显示、替换和销毁；CollectionView 用于随数据变化的列表。
 
-可以先打开官网的 Backstage 工作坊，让你的编程助手做一个很小的应用，再提出一个具体改动。截至 2026 年 11 月 17 日，这个入口内置 Marionette 5.1.1，不需要先创建本地项目；请以实际打开时的工作坊说明与运行时版本为准。你的助手需要能够操作并展示浏览器；如果做不到，请让它说明限制，不要把“已生成代码”当作“已验证可用”。
+打开 [Backstage](https://marionettejs.com/#playground)，让编程助手先做一个小应用，再提出一项改动。这个练习不需要创建本地项目。你的助手需要能够操作并展示浏览器；如果做不到，请让它说明限制，不要把“已生成代码”当作“已验证可用”。
 
 给助手的第一条提示：
 
@@ -38,14 +35,13 @@ Marionette 是一个结构化 JavaScript UI 库，核心不再依赖 Backbone、
 
 ## 独立参考示例
 
-[待办参考示例](examples/todo/README.md)提供可运行源码、固定依赖的锁文件、复现命令和[验证记录](examples/todo/VALIDATION.md)。示例及检查脚本由 AI 助手 dot 辅助编写，直接使用官方 `marionette@5.0.0`，不复制或另行实现框架核心。它未升级到 5.1.1；2026 年 10 月 24 日的检查仅覆盖这个 5.0.0 参考示例。
+[待办参考示例](examples/todo/README.md)提供源码、锁文件和复现命令。示例及检查脚本由 AI 助手 dot 辅助编写，使用官方 `marionette@5.2.1`。
 
-2026 年 10 月 24 日，这个独立参考示例通过了 12 项 Chromium 检查，包括跨筛选的总数、草稿保留、反复完成与撤销，以及普通回车只提交一次。这个结果没有独立重放上面的 Backstage 提示流程，也不是独立模型基准结果。合成 composition 事件仅检查防护逻辑，不能证明真实中文输入法可用；中文母语审校及中国大陆可访问性仍未验证。
+2026 年 12 月 24 日，独立示例的生产构建通过了 [12 项 Chromium 检查](examples/todo/validation-2026-12-24.json)，包括跨筛选统计、草稿保留、焦点回退和普通回车单次提交。合成的输入法事件只能检查提交防护逻辑，真实中文输入法尚未验证。这些检查没有重放上面的工作坊提示流程，也没有评估助手成功率或应用性能。
 
 ## 继续开发
 
-复现本仓库参考示例时，请使用它的锁文件与固定的 5.0.0 依赖；新建项目时，请阅读上方当前 5.1.1 的英文快速入门。无论使用哪个版本，都以安装版本对应的英文 API 文档为准；中文说明只作为辅助入口，不维护第二套实现。
-
+复现示例时，请使用仓库中的锁文件。新建项目时，请查阅上方的英文快速入门，并按实际安装版本核对英文 API 文档。
 
 ## 报告问题或反馈
 
