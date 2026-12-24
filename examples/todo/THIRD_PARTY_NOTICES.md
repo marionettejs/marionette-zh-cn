@@ -2,7 +2,7 @@
 
 This consumer example imports official npm packages; it does not vendor their source, compiled distributions, browser binaries, or documentation. Installations retain the packages' own license files. The example's LICENSE covers its own files, not its dependencies or the rest of this repository.
 
-Runtime dependencies: `marionette`, `@mnjs/utils`, `@mnjs/radio`, and `@mnjs/adapters` 5.0.0 use the MIT notice below. `lit-html` 3.3.3 uses the BSD 3-Clause notice below. Build/test tools are obtained separately: Vite 8.3.0 carries an MIT core license and bundled third-party notices; Playwright 1.63.0 is Apache-2.0. No Chromium binary is included. These notices do not imply endorsement.
+Runtime dependencies: `marionette`, `@mnjs/utils`, `@mnjs/radio`, and `@mnjs/adapters` 5.2.1 use the MIT notice below. `lit-html` 3.3.3 uses the BSD 3-Clause notice below. Build/test tools are obtained separately: Vite 8.3.0 carries an MIT core license and bundled third-party notices; Playwright 1.63.0 is Apache-2.0. No Chromium binary is included. These notices do not imply endorsement.
 
 ## Marionette packages — MIT
 

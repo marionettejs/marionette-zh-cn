@@ -1,5 +1,7 @@
 # Reference fixture validation
 
+> 如需复现 5.0.0 的历史检查，请先在本仓库执行 `git switch --detach e09c5b6`，再按该版本的说明操作。
+
 AI assistance: **dot** helped write the fixture and browser checks. This is a small consumer example of the official Marionette implementation. English core documentation remains authoritative.
 
 On **2026-10-24, 06:07:50.290–06:07:52.311 UTC**, a separate reference fixture passed **12 checks**, with **0 failures**, against its production build in system Chromium **154.0.8037.57** (Debian 13, headless). See the unchanged [dated result receipt](validation-2026-10-24.json) and [check source](checks.mjs).
