@@ -1,52 +1,53 @@
 # Marionette 中文入门
 
-这是 Marionette 的可选中文辅助说明，不是第二套实现或独立 API 标准。核心项目与权威文档保持英文；请优先核对安装版本对应的英文说明。
+Marionette 是为编程智能体（coding agent）设计的 JavaScript 前端框架。你可以先说清楚想改什么、怎样算改对了，再让助手读项目里的代码和对应版本的文档，动手修改，最后在浏览器里演示结果。
 
-本仓库的[待办示例](examples/todo/README.md)固定使用 **Marionette 5.2.1** 和 Lit 适配器。2026 年 12 月 24 日，官网 [Backstage 工作坊](https://marionettejs.com/#playground)的说明列出 **Marionette 5.2.1** 和 **`@mnjs/html` 1.0.1**。两者的模板写法不同，工作坊版本以打开时的说明为准。
+拿[待办清单](examples/todo/README.md)来说，`TodoView` 负责显示任务、处理勾选和筛选，`Region` 负责显示和替换这个视图。想改筛选后的统计，先让助手找到 `TodoView` 里计算总数的地方。
 
-本文由项目维护者 Paul Falgout 授权的 AI 助手 dot 整理。尚未经过中文母语开发者审校，也未验证中国大陆网络环境下的可访问性。
+## 在项目里安装 Marionette 技能
 
-- [5.2.1 发布记录](https://github.com/marionettejs/marionette/releases/tag/v5.2.1)
-- [5.2.1 英文快速入门](https://github.com/marionettejs/marionette/blob/5dfdf955d0a05d09dd70413bfed118bc08f9e15e/docs/quick-start.md)
-- [5.2.1 英文 API 文档](https://github.com/marionettejs/marionette/blob/5dfdf955d0a05d09dd70413bfed118bc08f9e15e/docs/api.md)
+请先用 Git 克隆本仓库，再进入仓库根目录。示例使用 **Marionette 5.3.0**，下面的命令用 Node.js 24.24.0 和 npm 11.21.3 验证过。
 
-## 从一个小改动开始，而不是先迁移整个项目
+```sh
+npx marionette@latest skill
+npm --prefix examples/todo ci --ignore-scripts --no-audit --no-fund
+node .agents/skills/marionette/scripts/locate.mjs --project examples/todo
+```
 
-Marionette 是一个结构化 JavaScript UI 库，核心不再依赖 Backbone、jQuery 或 Underscore。View 负责内容，Region 管理当前 View 的显示、替换和销毁；CollectionView 用于随数据变化的列表。
+第一条命令在项目的 `.agents/skills/marionette` 和 `.claude/skills/marionette` 下安装技能加载器，不改应用依赖。要复现本次安装，可将第一条命令换成 `npx marionette@5.3.0 skill`。第二条命令按锁文件安装示例依赖。最后一条命令会列出实际安装的框架版本和技能说明路径 `skillPath`。在自己的项目里，把 `examples/todo` 换成应用所在的目录，按项目原有方式安装依赖。
 
-打开 [Backstage](https://marionettejs.com/#playground)，让编程助手先做一个小应用，再提出一项改动。这个练习不需要创建本地项目。你的助手需要能够操作并展示浏览器；如果做不到，请让它说明限制，不要把“已生成代码”当作“已验证可用”。
+在 Codex 中输入 `$marionette`，在 Claude Code 中输入 `/marionette`，接上这段话：
 
-给助手的第一条提示：
+> 应用在 `examples/todo`。先核对安装的 Marionette 版本，按该版本的说明运行待办清单。依次添加“写提纲”“校对”“配图”三项任务，勾选“写提纲”，切到“未完成”，给我看为什么列表里只剩两项，统计却仍是“已完成 1 / 共 3 项”。先别改代码。
 
-“请打开 https://marionettejs.com/#playground，阅读工作坊说明，用工作坊当前自带的 Marionette 做一个简洁的待办清单，并先报告实际运行时版本。支持新增、完成和按状态筛选。只使用演示数据，不读取我的文件或账户。完成后展示应用，并说明实际检查了哪些交互。”
+再让助手做一个小改动：
 
-接着提出一个小改动：
+> 在现有统计旁边另加一行“当前显示 X 项”。让这个数字跟着筛选结果变化，原来的统计仍按全部任务计算。保留输入框里没提交的草稿。补上交互测试，运行构建和检查，说明实际验证了哪些操作。
 
-“在列表上方显示‘已完成 X / 共 Y 项’。统计全部任务，而不是只统计当前筛选结果。切换筛选或完成任务时，不要清空我正在输入的新任务文字。请实际尝试这些操作，再说明结果。”
+如果页面已刷新，请重新添加这三项任务并勾选“写提纲”。验收时，在输入框写下“补一张图”，先别提交。依次切换“全部”“未完成”“已完成”，当前显示的数量应为 3、2、1，全局统计始终是 1 / 3，草稿也应保留。这是留给你的练习，仓库里的示例还没有新增这一行。
 
-验收时可以检查：
+## 也可以先在浏览器里试
 
-1. 新增三项任务，完成其中一项，显示‘已完成 1 / 共 3 项’。
-2. 切换到‘未完成’，仍显示同样的总数，而不是把当前可见的两项当作全部任务。
-3. 在输入框写一段尚未提交的文字，再操作其他任务，确认草稿没有被意外清空。
-4. 使用中文输入法输入新任务，确认选择候选词时的回车不会误提交，确认输入后只添加一次。
+如果助手能操作浏览器，可以直接打开 [Backstage 工作坊](https://marionettejs.com/#playground)，无需在本地安装技能或依赖。
 
-以上是原始提示流程的建议验收步骤，不是该流程已经完成的测试结果。工作坊页面说明草稿只保留在当前标签页，刷新会丢失；需要保存时使用下载。不要把私密内容放入演示。若选择导出到 CodePen，请先确认公开分享的内容，因为免费 Pen 是公开的。
+> 请阅读工作坊说明，告诉我实际运行的版本，再用自带的 Marionette 做一个待办清单，支持新增、完成和按状态筛选。只用演示数据，不读取我的文件或账户。请展示应用，实际操作一次，并说明哪些地方还没验证。
 
-## 独立参考示例
+2026 年 12 月 26 日，工作坊说明列出 **Marionette 5.3.0** 和 **`@mnjs/html` 2.0.0**。本地示例沿用 Lit 适配器，模板写法有所不同。工作坊里的草稿只保留在当前标签页，刷新会丢失。需要保存时请先下载。免费 CodePen 作品会公开，请勿放入私密内容。
 
-[待办参考示例](examples/todo/README.md)提供源码、锁文件和复现命令。示例及检查脚本由 AI 助手 dot 辅助编写，使用官方 `marionette@5.2.1`。
+## 示例与验证记录
 
-2026 年 12 月 24 日，独立示例的生产构建通过了 [12 项 Chromium 检查](examples/todo/validation-2026-12-24.json)，包括跨筛选统计、草稿保留、焦点回退和普通回车单次提交。合成的输入法事件只能检查提交防护逻辑，真实中文输入法尚未验证。这些检查没有重放上面的工作坊提示流程，也没有评估助手成功率或应用性能。
+- [待办示例的运行与检查步骤](examples/todo/README.md)和 [5.3.0 的 12 项 Chromium 检查记录](examples/todo/validation-2026-12-26.json)覆盖了原有的筛选、统计、草稿保留和焦点回退等行为。没有重放上面的助手练习或工作坊流程。
+- [按下空格，待办项消失了，键盘焦点去哪儿了？](articles/keyboard-focus.md)使用 5.2.1。请按文中的命令切换到对应提交，从空列表开始，先添加“写提纲”“校对”“配图”三项任务。
 
-延伸阅读：[按下空格，待办项消失了，键盘焦点去哪儿了？](articles/keyboard-focus.md)
+合成事件只能检查提交防护逻辑。请用真实中文输入法另行确认选词时按回车不会误提交，确认输入后再按回车只添加一次。
 
-## 继续开发
+## 查阅对应版本的英文文档
 
-复现示例时，请使用仓库中的锁文件。新建项目时，请查阅上方的英文快速入门，并按实际安装版本核对英文 API 文档。
+这份中文说明由项目维护者 Paul Falgout 授权的 AI 助手 dot 整理，仅供入门。核心项目和权威文档以英文为准。尚未经过中文母语开发者审校，也未验证中国大陆网络环境下的可访问性。
 
-## 报告问题或反馈
+- [5.3.0 发布记录](https://github.com/marionettejs/marionette/releases/tag/v5.3.0)
+- [编程助手与项目技能](https://github.com/marionettejs/marionette/blob/49d1463399088af07495dd2b9ade9616fb008ebf/docs/agents.md#project-skill)
+- [5.3.0 快速入门](https://github.com/marionettejs/marionette/blob/49d1463399088af07495dd2b9ade9616fb008ebf/docs/quick-start.md)
+- [5.3.0 API 文档](https://github.com/marionettejs/marionette/blob/49d1463399088af07495dd2b9ade9616fb008ebf/docs/api.md)
 
-如果你完成了练习，欢迎在 [Marionette Discussions](https://github.com/marionettejs/marionette/discussions) 分享使用版本、浏览器、实际完成的操作和遇到的问题。不要提供密码、令牌或其他私密数据。
-
-这份说明不翻译或复制整个文档库，也不另行发布核心代码。后续版本的行为请以对应英文文档为准。
+欢迎在 [Marionette Discussions](https://github.com/marionettejs/marionette/discussions) 分享使用版本、浏览器、复现步骤和遇到的问题。请勿提供密码、令牌或其他私密数据。
