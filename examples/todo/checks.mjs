@@ -32,7 +32,7 @@ try {
     if (server.exitCode !== null || attempt >= 50) throw new Error('Preview did not become ready');
     await new Promise(resolve => setTimeout(resolve, 100));
   }
-  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true, args: ['--no-sandbox'] });
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || '/usr/bin/chromium', headless: true, chromiumSandbox: true });
   result.browser = await browser.version();
   result.playwright = JSON.parse(await readFile(new URL('node_modules/playwright/package.json', root))).version;
   page = await browser.newPage({ viewport: { width: 1000, height: 800 } });
